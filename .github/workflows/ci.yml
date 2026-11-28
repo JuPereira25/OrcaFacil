@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: OrcaFacilDB
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build
+        run: dotnet build backend/OrcaFacil.Api/OrcaFacil.Api.csproj --configuration Release
+
+      - name: Test
+        run: dotnet test backend/OrcaFacil.Tests/OrcaFacil.Tests.csproj --configuration Release
+        env:
+          ConnectionStrings__AppDbContext: "Host=localhost;Port=5432;Database=OrcaFacilDB;Username=postgres;Password=postgres"
