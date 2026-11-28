@@ -9,7 +9,8 @@ public class DatabaseConnectionTests
     public async Task connectPostgreSQL()
     {
         var configuration = new ConfigurationBuilder()
-            .AddUserSecrets<DatabaseConnectionTests>()
+            .AddUserSecrets<DatabaseConnectionTests>(optional: true)
+            .AddEnvironmentVariables()
             .Build();
 
         var connectionString = configuration
