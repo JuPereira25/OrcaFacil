@@ -1,0 +1,9 @@
+# .NET
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# Configurações locais
+appsettings.Development.json

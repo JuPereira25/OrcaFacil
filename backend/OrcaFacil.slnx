@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OrcaFacil.Api/OrcaFacil.Api.csproj" />
+  <Project Path="OrcaFacil.Tests/OrcaFacil.Tests.csproj" />
+</Solution>
