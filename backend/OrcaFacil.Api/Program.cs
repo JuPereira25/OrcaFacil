@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using OrcaFacil.Api.Middleware;
 using OrcaFacil.Infrastructure.AppDbContext;
 using Serilog;
 
@@ -34,6 +35,7 @@ builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
 
 var app = builder.Build();
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Activate Swagger
 if (app.Environment.IsDevelopment())
@@ -41,6 +43,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "HealthCheck v1"));
 }
+
 
 app.UseSerilogRequestLogging();
 app.UseCors("Default");

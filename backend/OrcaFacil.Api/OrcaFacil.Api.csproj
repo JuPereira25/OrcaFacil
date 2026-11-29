@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
+    <Nullable>Enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>86ac2606-662f-4300-970d-48ec547c22f1</UserSecretsId>
   </PropertyGroup>
