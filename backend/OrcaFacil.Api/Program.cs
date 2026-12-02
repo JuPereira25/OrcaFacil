@@ -34,6 +34,8 @@ builder.Services.AddCors(options =>
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
 
+builder.Services.AddScoped<AuthService>();
+
 var app = builder.Build();
 app.UseMiddleware<ExceptionMiddleware>();
 
